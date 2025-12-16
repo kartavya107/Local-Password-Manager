@@ -1,0 +1,24 @@
+-- Local Password Manager schema
+CREATE DATABASE IF NOT EXISTS password_manager;
+USE password_manager;
+
+CREATE TABLE IF NOT EXISTS vault_meta (
+  id TINYINT PRIMARY KEY,
+  salt BINARY(16) NOT NULL,
+  verifier_nonce BINARY(12) NOT NULL,
+  verifier_ct VARBINARY(128) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS vault_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  service VARCHAR(100) NOT NULL,
+  login VARCHAR(120) NOT NULL,
+  nonce BINARY(12) NOT NULL,
+  ciphertext VARBINARY(2048) NOT NULL,
+  url VARCHAR(255) NULL,
+  notes TEXT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uniq_service_login (service, login)
+);
